@@ -1,0 +1,19 @@
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.oauth2.resource.servlet.OAuth2ResourceServerAutoConfiguration
+  cloud:
+    azure:
+      keyvault:
+        secret:
+          enabled: false
+          property-sources:
+            - enabled: false
+  datasource:
+    url: jdbc:postgresql://localhost:5433/apexbank_db?currentSchema=payments
+    username: ${LOCAL_DB_USER:apexbank}
+    password: ${LOCAL_DB_PASSWORD:apexbank_local_dev}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
